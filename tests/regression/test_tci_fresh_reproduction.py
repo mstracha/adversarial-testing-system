@@ -278,7 +278,9 @@ def test_interruption_persists_armed_slot_and_scrubbed_failure(
     )
     monkeypatch.setattr(fresh, "runner_digest", lambda _: fresh.sha256(b"runner"))
     monkeypatch.setattr(fresh, "prepare_inputs", lambda: (cases, template))
-    monkeypatch.setattr(fresh, "verify_build", lambda *_: (build / "bridge.exe", {}))
+    monkeypatch.setattr(
+        fresh, "verify_build", lambda *_: (Path("C:/ats-fixture/bridge.exe"), {})
+    )
     monkeypatch.setattr(fresh, "win32_api", lambda: object())
     monkeypatch.setattr(fresh, "FreshHostOperations", lambda *_, **__: object())
 

@@ -2601,9 +2601,9 @@
       "sha256": "202363166f4d0c9a6047cca902990e80b7119883b93514d570de944346deb216"
     },
     {
-      "bytes": 13579,
+      "bytes": 13606,
       "path": "tests/regression/test_tci_fresh_reproduction.py",
-      "sha256": "26e2f29e2e4494bd19f2da03e6174e76e78aa8f6f022665067a2ec4b0951002c"
+      "sha256": "b83bef8d6e9f69a588b05f1e4b18e61cc0cd0a5ecf75e7f9e252124ccd3b6ac7"
     },
     {
       "bytes": 5275,
@@ -2758,6 +2758,6 @@
   ],
   "markdown_links_checked": 145,
   "schema": "ats-public-export-v1",
-  "source_commit": "6f13a9cb7d4c4fdd8a35d0096aae64e8c08d65ef",
-  "source_tree": "a867b3b0276e66792db128ce7d6333a07a4b558a"
+  "source_commit": "727a5e744efdeb787a83268c2e106fa130c2ab02",
+  "source_tree": "07c080d36e981f908bb0a4261ac16705a0a9c5a6"
 }
