@@ -55,11 +55,13 @@ def blocks(markdown: str) -> Iterator[tuple[str, list[str]]]:
             yield "table", table
             table = []
         page_break = line == "<!-- PDF_PAGE_BREAK -->"
+        html_comment = line.startswith("<!--") and line.endswith("-->")
         special = re.match(r"^(#{1,4}) (.+)$", line)
         bullet = re.match(r"^(?:- |\d+\. )", line)
         if paragraph and (
             not line
             or page_break
+            or html_comment
             or special
             or bullet
             or line.startswith(("\x60\x60\x60", "|"))
@@ -68,6 +70,8 @@ def blocks(markdown: str) -> Iterator[tuple[str, list[str]]]:
             paragraph = []
         if page_break:
             yield "pagebreak", []
+        elif html_comment:
+            continue
         elif special:
             yield f"h{len(special[1])}", [special[2]]
         elif bullet:

@@ -74,3 +74,17 @@ repository-specific reproduction guides.
 
 Mark Strachan is the author and project owner. Synthetic augmentation was reviewed against source
 control, deterministic validation, mechanical oracles, retained evidence, and human decisions.
+
+<!-- PDF_RELEASE_LINKS:START -->
+## Immutable Release Links
+
+- [Evidence-First Improvement PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/evidence-first-teleoperation-case-study.pdf)
+- [Publication Index PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/publication-index.pdf)
+- [ATS over TCI Campaign PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/ats-tci-whitepaper.pdf)
+- [TCI Performance and Reliability PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/tci-performance-and-reliability.pdf)
+- [TCI v1.0.0 Release](https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.0)
+- [TCI v1.0.1 Release](https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.1)
+- [ATS v1.0.0 Release](https://github.com/mstracha/adversarial-testing-system/releases/tag/v1.0.0)
+- [Cached ATS v1.0.0 Release](https://github.com/mstracha/cached-adversarial-testing-system/releases/tag/v1.0.0)
+
+<!-- PDF_RELEASE_LINKS:END -->

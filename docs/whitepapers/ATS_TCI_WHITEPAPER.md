@@ -519,3 +519,17 @@ Before promoting an ATS mismatch as a system finding, reviewers should confirm:
 7. alternative explanations include corpus, adapter, oracle, and harness defects;
 8. a proposed patch is evaluated against focused regressions and the frozen broader corpus; and
 9. acceptance, publication, and any expansion toward real-time or hardware testing remain explicit human decisions.
+
+<!-- PDF_RELEASE_LINKS:START -->
+## Immutable Release Links
+
+- [Evidence-First Improvement PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/evidence-first-teleoperation-case-study.pdf)
+- [Publication Index PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/publication-index.pdf)
+- [ATS over TCI Campaign PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/ats-tci-whitepaper.pdf)
+- [TCI Performance and Reliability PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/tci-performance-and-reliability.pdf)
+- [TCI v1.0.0 Release](https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.0)
+- [TCI v1.0.1 Release](https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.1)
+- [ATS v1.0.0 Release](https://github.com/mstracha/adversarial-testing-system/releases/tag/v1.0.0)
+- [Cached ATS v1.0.0 Release](https://github.com/mstracha/cached-adversarial-testing-system/releases/tag/v1.0.0)
+
+<!-- PDF_RELEASE_LINKS:END -->

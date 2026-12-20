@@ -499,3 +499,17 @@ The 100 messages/s, 100 ms calibration classified the native wall-time probe eff
 Ancestor commit `cb152de2550786512c793c4862d9eec70783784d` changed configuration to check the represented accelerations at both polynomial boundaries before committing a segment. It returns `NonFiniteCoefficients` when the representation loses a requested nonzero subnormal. The exact-current native tests cover rejection where the smallest nonrepresentable start or end subnormal would be lost and exact preservation of a representable subnormal at both boundaries. The earlier finite-duration grid and sender-ingress probes ran on separately pinned ancestors. The corrected real-thread workload supplies no subnormal-specific before/after comparison.
 
 Evidence ledger SHA-256 `bdb3e588962f1a827627c306891256760016639005aa8037d8373ef0d5f6bba9`. The [release plan](../PUBLIC_RELEASE_AND_REPRODUCTION.md) specifies the reviewed export and clean-clone gates.
+
+<!-- PDF_RELEASE_LINKS:START -->
+## Immutable Release Links
+
+- [Evidence-First Improvement PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/evidence-first-teleoperation-case-study.pdf)
+- [Publication Index PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/publication-index.pdf)
+- [ATS over TCI Campaign PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/ats-tci-whitepaper.pdf)
+- [TCI Performance and Reliability PDF](https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/tci-performance-and-reliability.pdf)
+- [TCI v1.0.0 Release](https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.0)
+- [TCI v1.0.1 Release](https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.1)
+- [ATS v1.0.0 Release](https://github.com/mstracha/adversarial-testing-system/releases/tag/v1.0.0)
+- [Cached ATS v1.0.0 Release](https://github.com/mstracha/cached-adversarial-testing-system/releases/tag/v1.0.0)
+
+<!-- PDF_RELEASE_LINKS:END -->

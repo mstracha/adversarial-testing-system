@@ -76,3 +76,22 @@ After.
         ("pagebreak", []),
         ("body", ["After."]),
     ]
+
+
+def test_standalone_html_control_comments_are_not_rendered_as_text() -> None:
+    source = """Before.
+
+<!-- PDF_RELEASE_LINKS:START -->
+
+## Immutable Release Links
+
+<!-- PDF_RELEASE_LINKS:END -->
+
+After.
+"""
+
+    assert list(blocks(source)) == [
+        ("body", ["Before."]),
+        ("h2", ["Immutable Release Links"]),
+        ("body", ["After."]),
+    ]

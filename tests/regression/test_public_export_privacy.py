@@ -166,6 +166,7 @@ def test_public_pdf_provenance_refuses_stale_source_and_changed_pdf(tmp_path: Pa
     for name in (
         export.PDF_PROVENANCE,
         "docs/PDF_LINK_BINDING_MANIFEST.json",
+        "tools/build_tci_whitepaper_pdf.py",
         *sorted(reviewed),
     ):
         destination = tmp_path / name

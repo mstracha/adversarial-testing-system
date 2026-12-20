@@ -421,9 +421,9 @@
       "sha256": "4ed920a62c28e20d8a7295dbd6632011d9b3b4a208027d7add4ba77500ead57a"
     },
     {
-      "bytes": 3890,
+      "bytes": 4554,
       "path": "docs/PDF_LINK_BINDING_MANIFEST.json",
-      "sha256": "841285e8fe47c7bcef7647ab8a900f9a77d08ca784e4918b58b675d1c6b774ab"
+      "sha256": "e343564d0e47f1dfde900bdb14561578901441610f4085cff3301e08570473ad"
     },
     {
       "bytes": 2457,
@@ -441,9 +441,9 @@
       "sha256": "d642f3c2d8795f96f85178caaa2e6c854adf00027d421aa4fe28dfd9eaf4174c"
     },
     {
-      "bytes": 4577,
+      "bytes": 5677,
       "path": "docs/PUBLICATION_INDEX.md",
-      "sha256": "bbf53de5270e33e5355e95a4550f51ad8861e478f821d44c794ef56c56c416d6"
+      "sha256": "79d5a9d6e05b6fa2bfa7aa1bca7ea7b7e8e7fdc34217b6b6acf8e822189d2be2"
     },
     {
       "bytes": 3675,
@@ -461,14 +461,14 @@
       "sha256": "37223e8d9b40e656d77626a94be0992fd11432e56046888d9373c5dd42ba3830"
     },
     {
-      "bytes": 67919,
+      "bytes": 69019,
       "path": "docs/whitepapers/ATS_TCI_WHITEPAPER.md",
-      "sha256": "8f8d444f65f6a90f049b4de8661722c3e5fe36463c15ca448c9faf802898a1e8"
+      "sha256": "a4c43f602cf120a31b19995a8a085c80fd5a77f0672a1f4603c721c04b5037cb"
     },
     {
-      "bytes": 8887,
+      "bytes": 9987,
       "path": "docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md",
-      "sha256": "16817c7b3f7249aeb6484fff9283de2882f8ada3da913d1ecb95e4291fc59923"
+      "sha256": "2ebf718ff43ab2c1a74aac05a6564c76aa1cc656a8c14d0842bb06b5198e6987"
     },
     {
       "bytes": 12207,
@@ -476,9 +476,9 @@
       "sha256": "bff3abccf31fea37c4dcdcd6d8c69f24c603092d209ba958ee6849ec9f2bd823"
     },
     {
-      "bytes": 35616,
+      "bytes": 36716,
       "path": "docs/whitepapers/TCI_PERFORMANCE_AND_RELIABILITY_REPORT.md",
-      "sha256": "034be4150cbd8ad73272976e3c38f1a0c7362d9ae46df3d88d52ffb13a3ae127"
+      "sha256": "201225c5005144aff768925daa14502794bf69864946ab0c6f951798bb13b365"
     },
     {
       "bytes": 1259,
@@ -526,29 +526,29 @@
       "sha256": "0ff2e5cfab3535295e2ed2f725280d47f6679e42523f476e679aaf254f48ec00"
     },
     {
-      "bytes": 66381,
+      "bytes": 69385,
       "path": "output/pdf/ats-tci-whitepaper.pdf",
-      "sha256": "75aa75a22647b5f44ec18d6dfc75d10598664351d565764dff9015cc42b6c10a"
+      "sha256": "5c9e7bcab257de26cab0328a71a587d13531aa10943b250c25c5d753793859a3"
     },
     {
-      "bytes": 9691,
+      "bytes": 12709,
       "path": "output/pdf/evidence-first-teleoperation-case-study.pdf",
-      "sha256": "4a66024126853f09e2f7ceae76c3084320219adc37b93902077a622f78d6a620"
+      "sha256": "7a86e0cdcf71b942318aea12079692239cb91bf094ba220d518523b47e2d21d6"
     },
     {
-      "bytes": 1146,
+      "bytes": 4689,
       "path": "output/pdf/public-pdf-provenance.json",
-      "sha256": "6eb96f62bae603d4249c362d8a4cfc26091c2888df74e38d76219d6b43054a0a"
+      "sha256": "34fd3272a6e66d3532065cda61c8d3d216a85991f355127946e1d1cba5c89bf3"
     },
     {
-      "bytes": 6343,
+      "bytes": 9354,
       "path": "output/pdf/publication-index.pdf",
-      "sha256": "680784b98133d955dabfb330c1589177100654bef05bb3849d5f120c1b9d5d8a"
+      "sha256": "8a4f0cfa316519bc2848e58d08db249647d304c0d23372b15a9f1c357b2dbfa3"
     },
     {
-      "bytes": 39844,
+      "bytes": 42256,
       "path": "output/pdf/tci-performance-and-reliability.pdf",
-      "sha256": "ead3389e1baaee5d25bbad35d366db1e3e9e3446f8544cb7f09f3f46fea96037"
+      "sha256": "0189ccc7dc46b9037f34a297bd348f763948fa4ba27bf085d76a8b0219ffe7ae"
     },
     {
       "bytes": 1062,
@@ -2591,9 +2591,9 @@
       "sha256": "719cf8f74ed61dbfafee470d3e3af19a9660a4f6e2949bd3738db54d12b923e6"
     },
     {
-      "bytes": 9522,
+      "bytes": 9567,
       "path": "tests/regression/test_public_export_privacy.py",
-      "sha256": "0761d56a6bc9762976e1b719b8f965651ec994139f26fe8f4b5a1793be36be2a"
+      "sha256": "5978a28bcff971f0a030d823ad0ebb75ad6470a0bf40a9817d0a246d008242eb"
     },
     {
       "bytes": 19148,
@@ -2716,14 +2716,14 @@
       "sha256": "efe3dab5909ac75c00f26485b7fa3e3f3b9773fc5575a60a6b7ee3745cda00ed"
     },
     {
-      "bytes": 1938,
+      "bytes": 2298,
       "path": "tests/test_publication_renderer.py",
-      "sha256": "d71d39c3fcec0b74726092056e2512779b692f4546669bb0bf7998401ae8344d"
+      "sha256": "026f98fe4b50b806478f01305cf06c0dda74fc3cfd50826a7dca99742e769656"
     },
     {
-      "bytes": 11403,
+      "bytes": 11551,
       "path": "tools/build_tci_whitepaper_pdf.py",
-      "sha256": "d9d87b7a0fd3c470fc44840c0c090858fd835934a52aec907ef3c54544c63f40"
+      "sha256": "624ee22c50142200ffd0cea763257357756fbb5d80d06c3c6ac2a7184164afcf"
     },
     {
       "bytes": 16330,
@@ -2773,6 +2773,6 @@
   ],
   "markdown_links_checked": 146,
   "schema": "ats-public-export-v1",
-  "source_commit": "eda8f48df256356fcad38800a5bc0753faaa314b",
-  "source_tree": "7410420186b1d1471d418185d59e084605de858b"
+  "source_commit": "34ab6ac2c6d099f04da97fa62874afe854342403",
+  "source_tree": "cdda81da78485cd84ad446d581575b22c13b3949"
 }

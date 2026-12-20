@@ -1,14 +1,92 @@
 {
   "files": {
-    "docs/PUBLICATION_INDEX.md": "bbf53de5270e33e5355e95a4550f51ad8861e478f821d44c794ef56c56c416d6",
-    "docs/design/exports/AdversarialTestingSystemDesign.pdf": "b11adcbd30078715eceb2c5550e54fedf5c45e47ea6b75201b16d275abcbc464",
-    "docs/whitepapers/ATS_TCI_WHITEPAPER.md": "8f8d444f65f6a90f049b4de8661722c3e5fe36463c15ca448c9faf802898a1e8",
-    "docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md": "16817c7b3f7249aeb6484fff9283de2882f8ada3da913d1ecb95e4291fc59923",
-    "docs/whitepapers/TCI_PERFORMANCE_AND_RELIABILITY_REPORT.md": "034be4150cbd8ad73272976e3c38f1a0c7362d9ae46df3d88d52ffb13a3ae127",
-    "output/pdf/ats-tci-whitepaper.pdf": "75aa75a22647b5f44ec18d6dfc75d10598664351d565764dff9015cc42b6c10a",
-    "output/pdf/evidence-first-teleoperation-case-study.pdf": "4a66024126853f09e2f7ceae76c3084320219adc37b93902077a622f78d6a620",
-    "output/pdf/publication-index.pdf": "680784b98133d955dabfb330c1589177100654bef05bb3849d5f120c1b9d5d8a",
-    "output/pdf/tci-performance-and-reliability.pdf": "ead3389e1baaee5d25bbad35d366db1e3e9e3446f8544cb7f09f3f46fea96037"
+    "docs/PUBLICATION_INDEX.md": {
+      "bytes": 5677,
+      "sha256": "79d5a9d6e05b6fa2bfa7aa1bca7ea7b7e8e7fdc34217b6b6acf8e822189d2be2"
+    },
+    "docs/design/exports/AdversarialTestingSystemDesign.pdf": {
+      "bytes": 627112,
+      "sha256": "b11adcbd30078715eceb2c5550e54fedf5c45e47ea6b75201b16d275abcbc464"
+    },
+    "docs/whitepapers/ATS_TCI_WHITEPAPER.md": {
+      "bytes": 69019,
+      "sha256": "a4c43f602cf120a31b19995a8a085c80fd5a77f0672a1f4603c721c04b5037cb"
+    },
+    "docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md": {
+      "bytes": 9987,
+      "sha256": "2ebf718ff43ab2c1a74aac05a6564c76aa1cc656a8c14d0842bb06b5198e6987"
+    },
+    "docs/whitepapers/TCI_PERFORMANCE_AND_RELIABILITY_REPORT.md": {
+      "bytes": 36716,
+      "sha256": "201225c5005144aff768925daa14502794bf69864946ab0c6f951798bb13b365"
+    },
+    "output/pdf/ats-tci-whitepaper.pdf": {
+      "bytes": 69385,
+      "sha256": "5c9e7bcab257de26cab0328a71a587d13531aa10943b250c25c5d753793859a3"
+    },
+    "output/pdf/evidence-first-teleoperation-case-study.pdf": {
+      "bytes": 12709,
+      "sha256": "7a86e0cdcf71b942318aea12079692239cb91bf094ba220d518523b47e2d21d6"
+    },
+    "output/pdf/publication-index.pdf": {
+      "bytes": 9354,
+      "sha256": "8a4f0cfa316519bc2848e58d08db249647d304c0d23372b15a9f1c357b2dbfa3"
+    },
+    "output/pdf/tci-performance-and-reliability.pdf": {
+      "bytes": 42256,
+      "sha256": "0189ccc7dc46b9037f34a297bd348f763948fa4ba27bf085d76a8b0219ffe7ae"
+    }
   },
-  "format": "ats-public-pdf-provenance/1"
+  "format": "ats-public-pdf-provenance/2",
+  "release": {
+    "bindings": {
+      "ats-tci-campaign": "https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/ats-tci-whitepaper.pdf",
+      "ats-v1.0.0": "https://github.com/mstracha/adversarial-testing-system/releases/tag/v1.0.0",
+      "cached-ats-v1.0.0": "https://github.com/mstracha/cached-adversarial-testing-system/releases/tag/v1.0.0",
+      "master-synthesis": "https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/evidence-first-teleoperation-case-study.pdf",
+      "publication-index": "https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/publication-index.pdf",
+      "tci-performance": "https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/tci-performance-and-reliability.pdf",
+      "tci-v1.0.0": "https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.0",
+      "tci-v1.0.1": "https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.1"
+    },
+    "documents": {
+      "ats-tci-campaign": {
+        "asset": "ats-tci-whitepaper.pdf",
+        "pdf": "output/pdf/ats-tci-whitepaper.pdf",
+        "repository": "mstracha/adversarial-testing-system",
+        "source": "docs/whitepapers/ATS_TCI_WHITEPAPER.md",
+        "tag": "v1.0.0",
+        "url": "https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/ats-tci-whitepaper.pdf"
+      },
+      "master-synthesis": {
+        "asset": "evidence-first-teleoperation-case-study.pdf",
+        "pdf": "output/pdf/evidence-first-teleoperation-case-study.pdf",
+        "repository": "mstracha/adversarial-testing-system",
+        "source": "docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md",
+        "tag": "v1.0.0",
+        "url": "https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/evidence-first-teleoperation-case-study.pdf"
+      },
+      "publication-index": {
+        "asset": "publication-index.pdf",
+        "pdf": "output/pdf/publication-index.pdf",
+        "repository": "mstracha/adversarial-testing-system",
+        "source": "docs/PUBLICATION_INDEX.md",
+        "tag": "v1.0.0",
+        "url": "https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/publication-index.pdf"
+      },
+      "tci-performance": {
+        "asset": "tci-performance-and-reliability.pdf",
+        "pdf": "output/pdf/tci-performance-and-reliability.pdf",
+        "repository": "mstracha/adversarial-testing-system",
+        "source": "docs/whitepapers/TCI_PERFORMANCE_AND_RELIABILITY_REPORT.md",
+        "tag": "v1.0.0",
+        "url": "https://github.com/mstracha/adversarial-testing-system/releases/download/v1.0.0/tci-performance-and-reliability.pdf"
+      }
+    },
+    "link_manifest": "docs/PDF_LINK_BINDING_MANIFEST.json",
+    "link_manifest_sha256": "e343564d0e47f1dfde900bdb14561578901441610f4085cff3301e08570473ad",
+    "renderer": "tools/build_tci_whitepaper_pdf.py",
+    "renderer_configuration": "ats-publication-renderer/v1",
+    "renderer_sha256": "624ee22c50142200ffd0cea763257357756fbb5d80d06c3c6ac2a7184164afcf"
+  }
 }
