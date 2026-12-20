@@ -228,15 +228,88 @@ def _check_claim_provenance(root: Path) -> None:
 
 def _check_pdf_provenance(root: Path) -> None:
     records = json.loads((root / PDF_PROVENANCE).read_bytes())
+    manifest_path = root / "docs/PDF_LINK_BINDING_MANIFEST.json"
+    manifest_record = json.loads(manifest_path.read_bytes())
+    manifest_entries = [
+        *manifest_record.get("documents", []),
+        *manifest_record.get("repositories", []),
+    ]
+    manifest_fully_bound = bool(manifest_entries) and all(
+        isinstance(item, dict) and item.get("public_url") is not None
+        for item in manifest_entries
+    )
     expected = {DESIGN_PDF, *PUBLIC_PDF_SOURCES, *PUBLIC_PDF_SOURCES.values()}
     expected_pdfs = {DESIGN_PDF, *PUBLIC_PDF_SOURCES}
     pdfs = {path.relative_to(root).as_posix() for path in root.rglob("*.pdf")}
-    if (
+    provenance_format = records.get("format")
+    file_records = records.get("files", {})
+    if provenance_format == "ats-public-pdf-provenance/1":
+        file_hashes = file_records
+    elif provenance_format == "ats-public-pdf-provenance/2" and isinstance(file_records, dict):
+        file_hashes = {
+            path: value.get("sha256") if isinstance(value, dict) else None
+            for path, value in file_records.items()
+        }
+    else:
+        file_hashes = {}
+    base_invalid = (
         pdfs != expected_pdfs
-        or records.get("format") != "ats-public-pdf-provenance/1"
-        or set(records.get("files", {})) != expected
-        or any(_sha256(root / path) != records["files"][path] for path in expected)
-    ):
+        or provenance_format not in {
+            "ats-public-pdf-provenance/1",
+            "ats-public-pdf-provenance/2",
+        }
+        or (
+            manifest_record.get("format") == "ats-public-pdf-link-bindings/2"
+            and manifest_fully_bound
+            and provenance_format != "ats-public-pdf-provenance/2"
+        )
+        or set(file_records) != expected
+        or any(_sha256(root / path) != file_hashes.get(path) for path in expected)
+    )
+    release_invalid = False
+    if provenance_format == "ats-public-pdf-provenance/2":
+        release = records.get("release")
+        manifest = manifest_path
+        renderer = root / "tools/build_tci_whitepaper_pdf.py"
+        documents = release.get("documents") if isinstance(release, dict) else None
+        manifest_documents = manifest_record.get("documents", [])
+        manifest_repositories = manifest_record.get("repositories", [])
+        expected_bindings = {
+            item["id"]: item["public_url"]
+            for item in [*manifest_documents, *manifest_repositories]
+            if isinstance(item, dict) and item.get("public_url") is not None
+        }
+        expected_documents = {
+            item["id"]: {
+                "asset": item["asset"],
+                "pdf": item["pdf"],
+                "repository": f"{item['owner']}/{item['repository']}",
+                "source": item["source"],
+                "tag": item["tag"],
+                "url": item["public_url"],
+            }
+            for item in manifest_documents
+            if isinstance(item, dict)
+        }
+        release_invalid = (
+            not isinstance(release, dict)
+            or manifest_record.get("format") != "ats-public-pdf-link-bindings/2"
+            or release.get("link_manifest") != "docs/PDF_LINK_BINDING_MANIFEST.json"
+            or release.get("link_manifest_sha256") != _sha256(manifest)
+            or release.get("renderer") != "tools/build_tci_whitepaper_pdf.py"
+            or release.get("renderer_configuration") != "ats-publication-renderer/v1"
+            or release.get("renderer_sha256") != _sha256(renderer)
+            or release.get("bindings") != expected_bindings
+            or len(expected_bindings) != len(manifest_documents) + len(manifest_repositories)
+            or not isinstance(documents, dict)
+            or documents != expected_documents
+            or any(
+                not isinstance(file_records.get(path), dict)
+                or file_records[path].get("bytes") != (root / path).stat().st_size
+                for path in expected
+            )
+        )
+    if base_invalid or release_invalid:
         raise RuntimeError("PDF/source provenance mismatch")
 
 

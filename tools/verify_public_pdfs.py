@@ -62,10 +62,7 @@ def check_pdf(path: Path) -> tuple[PdfReader, str]:
         if "/URI" in item:
             uri = unquote(str(item["/URI"]))
             link = urlsplit(uri)
-            if PRIVATE.search(uri) or not (
-                (link.scheme in {"https", "http"} and link.netloc)
-                or (link.scheme == "mailto" and link.path)
-            ):
+            if PRIVATE.search(uri) or link.scheme != "https" or not link.netloc:
                 raise ValueError("PDF contains a local or unapproved link")
     text = " ".join(" ".join(page.extract_text() or "" for page in pdf.pages).split())
     if not text or PRIVATE.search(text):

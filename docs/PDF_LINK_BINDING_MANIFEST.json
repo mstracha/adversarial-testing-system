@@ -1,37 +1,62 @@
 {
-  "format": "ats-public-pdf-link-bindings/1",
+  "format": "ats-public-pdf-link-bindings/2",
   "policy": {
     "allowed_scheme": "https",
-    "bind_only_after_immutable_release": true,
-    "current_candidate_pdfs_are_link_free": true,
-    "release_gate": "Every required placeholder must resolve to an immutable public HTTPS URL before publication. Rebuild all four reader-facing PDFs, then rerun PDF provenance, passive-content, privacy, and visual checks."
+    "bind_only_to_reviewed_release_coordinates": true,
+    "unbound_candidate_pdfs_are_link_free": true,
+    "fixture_mode": false,
+    "immutable_url_patterns": [
+      "https://github\\.com/mstracha/[a-z0-9-]+/releases/tag/v[0-9]+\\.[0-9]+\\.[0-9]+",
+      "https://github\\.com/mstracha/[a-z0-9-]+/releases/download/v[0-9]+\\.[0-9]+\\.[0-9]+/[A-Za-z0-9._-]+"
+    ],
+    "release_gate": "Every required placeholder must resolve to its reviewed repository, tag, and reserved asset filename before publication. The final tag must target the exact link-bound descendant; after release creation, every observed URL and downloaded byte stream must match the reservation and retained hash."
   },
   "documents": [
     {
       "id": "master-synthesis",
+      "label": "Evidence-First Improvement PDF",
       "source": "docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md",
       "pdf": "output/pdf/evidence-first-teleoperation-case-study.pdf",
+      "owner": "mstracha",
+      "repository": "adversarial-testing-system",
+      "tag": "v1.0.0",
+      "asset": "evidence-first-teleoperation-case-study.pdf",
       "public_url": null,
       "placeholder": "PUBLIC_URL_MASTER_SYNTHESIS_PDF"
     },
     {
       "id": "publication-index",
+      "label": "Publication Index PDF",
       "source": "docs/PUBLICATION_INDEX.md",
       "pdf": "output/pdf/publication-index.pdf",
+      "owner": "mstracha",
+      "repository": "adversarial-testing-system",
+      "tag": "v1.0.0",
+      "asset": "publication-index.pdf",
       "public_url": null,
       "placeholder": "PUBLIC_URL_PUBLICATION_INDEX_PDF"
     },
     {
       "id": "ats-tci-campaign",
+      "label": "ATS over TCI Campaign PDF",
       "source": "docs/whitepapers/ATS_TCI_WHITEPAPER.md",
       "pdf": "output/pdf/ats-tci-whitepaper.pdf",
+      "owner": "mstracha",
+      "repository": "adversarial-testing-system",
+      "tag": "v1.0.0",
+      "asset": "ats-tci-whitepaper.pdf",
       "public_url": null,
       "placeholder": "PUBLIC_URL_ATS_TCI_CAMPAIGN_PDF"
     },
     {
       "id": "tci-performance",
+      "label": "TCI Performance and Reliability PDF",
       "source": "docs/whitepapers/TCI_PERFORMANCE_AND_RELIABILITY_REPORT.md",
       "pdf": "output/pdf/tci-performance-and-reliability.pdf",
+      "owner": "mstracha",
+      "repository": "adversarial-testing-system",
+      "tag": "v1.0.0",
+      "asset": "tci-performance-and-reliability.pdf",
       "public_url": null,
       "placeholder": "PUBLIC_URL_TCI_PERFORMANCE_PDF"
     }
@@ -39,21 +64,37 @@
   "repositories": [
     {
       "id": "tci-v1.0.0",
+      "label": "TCI v1.0.0 Release",
+      "owner": "mstracha",
+      "repository": "teleoperation-command-interpolator",
+      "tag": "v1.0.0",
       "public_url": "https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.0",
       "immutable": true
     },
     {
       "id": "tci-v1.0.1",
+      "label": "TCI v1.0.1 Release",
+      "owner": "mstracha",
+      "repository": "teleoperation-command-interpolator",
+      "tag": "v1.0.1",
       "public_url": null,
       "placeholder": "PUBLIC_URL_TCI_V1_0_1_RELEASE"
     },
     {
       "id": "ats-v1.0.0",
+      "label": "ATS v1.0.0 Release",
+      "owner": "mstracha",
+      "repository": "adversarial-testing-system",
+      "tag": "v1.0.0",
       "public_url": null,
       "placeholder": "PUBLIC_URL_ATS_V1_0_0_RELEASE"
     },
     {
       "id": "cached-ats-v1.0.0",
+      "label": "Cached ATS v1.0.0 Release",
+      "owner": "mstracha",
+      "repository": "cached-adversarial-testing-system",
+      "tag": "v1.0.0",
       "public_url": null,
       "placeholder": "PUBLIC_URL_CACHED_ATS_V1_0_0_RELEASE"
     }

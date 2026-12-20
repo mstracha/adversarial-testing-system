@@ -144,6 +144,14 @@ The whitepaper appendix records the authoritative source identities and evidence
 
 ## GitHub rollout sequence
 
+The detailed PDF sequence is authoritative in the
+[PDF release link-binding procedure](operations/PDF_RELEASE_BINDING.md). Reviewed
+owner, repository, tag, and asset coordinates reserve the final URLs before
+link binding. The link-bound sources and PDFs are committed and qualified before
+that exact descendant is tagged. Draft-release readback must then match every
+reservation, and each final asset is uploaded once. Replacing an uploaded asset
+invalidates the candidate rather than preserving an immutability claim.
+
 1. Freeze and commit each exact release candidate.
 2. Generate and verify the sanitized ATS and Cached ATS exports; verify the TCI
    publishable history independently.
@@ -151,15 +159,17 @@ The whitepaper appendix records the authoritative source identities and evidence
    ignored state, credentials, internal task records, or operational history.
 4. With explicit owner authorization, push the reviewed candidates and let CI
    verify the exact remote commits.
-5. Fix the immutable release locations, bind public links, rebuild the PDFs, and
-   push the reviewed link-binding update under the same explicit release scope.
+5. Reserve the reviewed release coordinates, bind the deterministic public
+   links, rebuild the PDFs, and push the reviewed final descendant under the
+   same explicit release scope.
 6. Rerun CI and the clean-clone/second-machine operator gates against the final
    remote commits.
 7. Review the generated evidence, human-readable summaries, machine-readable
    summaries, licenses, notices, security policy, contribution guide, and
    disclosure boundary.
-8. With explicit owner authorization, create the final tags and releases in TCI,
-   ATS, then Cached ATS order; attach and verify the scrubbed evidence and PDFs.
+8. With explicit owner authorization, tag the exact final descendants, create
+   and verify draft releases, upload each hash-bound asset once, then publish in
+   TCI, ATS, and Cached ATS order without replacing release assets.
 9. Verify the live release pages and immutable assets, then deploy and test the
    central website entry point.
 

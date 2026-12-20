@@ -163,7 +163,11 @@ def test_public_pdf_provenance_refuses_stale_source_and_changed_pdf(tmp_path: Pa
         *export.PUBLIC_PDF_SOURCES,
         *export.PUBLIC_PDF_SOURCES.values(),
     }
-    for name in (export.PDF_PROVENANCE, *sorted(reviewed)):
+    for name in (
+        export.PDF_PROVENANCE,
+        "docs/PDF_LINK_BINDING_MANIFEST.json",
+        *sorted(reviewed),
+    ):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, destination)
@@ -180,14 +184,47 @@ def test_public_pdf_provenance_refuses_stale_source_and_changed_pdf(tmp_path: Pa
         export._check_pdf_provenance(tmp_path)
 
 
+def test_bound_v2_link_manifest_requires_v2_provenance(tmp_path: Path) -> None:
+    reviewed = {
+        export.DESIGN_PDF,
+        *export.PUBLIC_PDF_SOURCES,
+        *export.PUBLIC_PDF_SOURCES.values(),
+    }
+    for name in (export.PDF_PROVENANCE, *sorted(reviewed)):
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / name, destination)
+    manifest = json.loads((ROOT / "docs/PDF_LINK_BINDING_MANIFEST.json").read_text())
+    for item in manifest["documents"]:
+        item["public_url"] = (
+            f"https://github.com/{item['owner']}/{item['repository']}/releases/"
+            f"download/{item['tag']}/{item['asset']}"
+        )
+    for item in manifest["repositories"]:
+        item["public_url"] = (
+            f"https://github.com/{item['owner']}/{item['repository']}/releases/tag/{item['tag']}"
+        )
+    manifest_path = tmp_path / "docs/PDF_LINK_BINDING_MANIFEST.json"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="PDF/source provenance mismatch"):
+        export._check_pdf_provenance(tmp_path)
+
+
 def test_reader_pdf_link_manifest_is_complete_and_explicit() -> None:
     manifest = json.loads((ROOT / "docs/PDF_LINK_BINDING_MANIFEST.json").read_text())
-    assert manifest["format"] == "ats-public-pdf-link-bindings/1"
+    assert manifest["format"] == "ats-public-pdf-link-bindings/2"
     assert manifest["policy"]["allowed_scheme"] == "https"
+    assert manifest["policy"]["bind_only_to_reviewed_release_coordinates"] is True
     expected = set(export.PUBLIC_PDF_SOURCES)
     documents = {item["pdf"]: item for item in manifest["documents"]}
     assert set(documents) == expected
     for item in documents.values():
+        assert item["owner"] == "mstracha"
+        assert item["repository"] == "adversarial-testing-system"
+        assert item["tag"] == "v1.0.0"
+        assert item["asset"] == item["pdf"].rsplit("/", 1)[-1]
         public_url = item["public_url"]
         if public_url is None:
             assert item["placeholder"].startswith("PUBLIC_URL_")
