@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicshaper.dev/adversarial-testing-system/tci/real-time-request-v1.0.1-corrected.schema.json",
+  "title": "TCI real-thread process request",
+  "description": "A closed, bounded request for the pinned TCI RealTimeHarness bridge. Every duration is an integer nanosecond count, every joint value carries its unit, and cross-member arithmetic is governed by the semantic predicates frozen in tci-real-time-bridge-v1.md. The bridge never interprets a performance envelope and never claims hard-real-time behaviour.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract_version", "request_id", "target_id", "profile_digest", "target", "build", "executable", "process", "measurement", "scenario"],
+  "properties": {
+    "contract_version": {"const": "1.0"},
+    "request_id": {"$ref": "#/$defs/identifier"},
+    "target_id": {"const": "tci-real-thread-v1.0.1-corrected"},
+    "profile_digest": {"const": "88c75f794ec27ad45b962ea53be7c812eb43de04468095db8bb87c5c562691aa"},
+    "target": {"$ref": "#/$defs/target"},
+    "build": {"$ref": "#/$defs/build"},
+    "executable": {"$ref": "#/$defs/executable"},
+    "process": {"$ref": "#/$defs/process"},
+    "measurement": {"$ref": "#/$defs/measurement"},
+    "scenario": {"$ref": "#/$defs/scenario"}
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "durationNs": {"type": "integer", "minimum": 0, "maximum": 1000000000000},
+    "jointValue": {"type": "number", "minimum": -1000000, "maximum": 1000000},
+    "jointValues": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"$ref": "#/$defs/jointValue"}},
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_url", "release", "commit", "license"],
+      "properties": {
+        "repository_url": {"const": "https://github.com/mstracha/teleoperation-command-interpolator"},
+        "release": {"const": "1.0.1-candidate"},
+        "commit": {"const": "4f3b869c86f6a2b1edea70243027f849c0e5d6d8"},
+        "license": {"const": "MIT"}
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["build_id", "compiler_id", "platform_id", "build_mode", "debug_information", "generator", "source_modified"],
+      "properties": {
+        "build_id": {"const": "tci-1.0.1-corrected-msvc19.50-x64-release-bridge"},
+        "compiler_id": {"const": "msvc-19.50.35720.0"},
+        "platform_id": {"const": "windows-x86_64"},
+        "build_mode": {"const": "Release"},
+        "debug_information": {"const": "embedded"},
+        "generator": {"const": "NMake Makefiles"},
+        "source_modified": {"const": false}
+      }
+    },
+    "executable": {
+      "description": "Identity only. A path, command line, environment value, provider, model, or fallback target is outside this contract: the bridge is the only binary this request can address.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["executable_digest", "launch_mode", "arguments"],
+      "properties": {
+        "executable_digest": {"$ref": "#/$defs/digest"},
+        "launch_mode": {"const": "direct"},
+        "arguments": {"type": "array", "maxItems": 0}
+      }
+    },
+    "process": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeout_ms", "max_stdin_bytes", "max_stdout_bytes", "max_stderr_bytes", "shell", "ambient_retry", "inherited_environment", "inherited_credentials", "network_access", "child_environment_allowlist", "working_directory_policy", "inherited_handles", "process_group_policy", "windows_isolation_policy", "windows_network_deny_policy", "stderr_retention", "stderr_redaction_profile"],
+      "properties": {
+        "timeout_ms": {"const": 30000},
+        "max_stdin_bytes": {"const": 1048576},
+        "max_stdout_bytes": {"const": 4194304},
+        "max_stderr_bytes": {"const": 16384},
+        "shell": {"const": false},
+        "ambient_retry": {"const": false},
+        "inherited_environment": {"const": false},
+        "inherited_credentials": {"const": false},
+        "network_access": {"const": false},
+        "child_environment_allowlist": {"type": "array", "minItems": 2, "maxItems": 2, "prefixItems": [{"const": "SYSTEMROOT"}, {"const": "WINDIR"}], "items": false},
+        "working_directory_policy": {"const": "empty_sandbox_directory"},
+        "inherited_handles": {"const": false},
+        "process_group_policy": {"const": "windows-job-kill-on-close-active-process-1-no-breakaway-v1"},
+        "windows_isolation_policy": {"const": "appcontainer-zero-capabilities-job-v1"},
+        "windows_network_deny_policy": {"const": "appcontainer-zero-capabilities-v1"},
+        "stderr_retention": {"const": "redact_then_hash"},
+        "stderr_redaction_profile": {"const": "ats-host-secrets-v1"}
+      }
+    },
+    "measurement": {
+      "description": "The TASK-023 performance identity this single bridge run serves. It is binding context only: the bridge runs exactly one scenario and performs no warmup, repetition, or calibration arithmetic itself.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workload_digest", "probe_digest", "seed", "warmup_iterations", "repetition_index", "repetition_count", "max_messages", "unit_system"],
+      "properties": {
+        "workload_digest": {"$ref": "#/$defs/digest"},
+        "probe_digest": {"$ref": "#/$defs/digest"},
+        "seed": {"type": "integer", "minimum": 0, "maximum": 18446744073709551615},
+        "warmup_iterations": {"type": "integer", "minimum": 0, "maximum": 1000},
+        "repetition_index": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "repetition_count": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "max_messages": {"type": "integer", "minimum": 1, "maximum": 4096},
+        "unit_system": {"const": "ns_rad_v1"}
+      }
+    },
+    "scheduledCommand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["delivery_offset_ns", "sender_time_ns", "unit", "joint_positions"],
+      "properties": {
+        "delivery_offset_ns": {"$ref": "#/$defs/durationNs"},
+        "sender_time_ns": {"type": "integer", "minimum": -4000000000000000, "maximum": 4000000000000000},
+        "unit": {"const": "nanoseconds"},
+        "joint_positions": {"$ref": "#/$defs/jointValues"}
+      }
+    },
+    "interpolatorConfiguration": {
+      "description": "maximum_sender_interval = minimum_message_interval + sender_interval_margin; fault_timeout = hold_timeout + fault_timeout_margin. Positive margins make the pinned validity ordering structural.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum_message_interval_ns", "sender_interval_margin_ns", "hold_timeout_ns", "fault_timeout_margin_ns"],
+      "properties": {
+        "minimum_message_interval_ns": {"$ref": "#/$defs/durationNs"},
+        "sender_interval_margin_ns": {"type": "integer", "minimum": 1, "maximum": 1000000000000},
+        "hold_timeout_ns": {"type": "integer", "minimum": 1, "maximum": 1000000000000},
+        "fault_timeout_margin_ns": {"type": "integer", "minimum": 1, "maximum": 1000000000000}
+      }
+    },
+    "limitRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "minimum", "maximum"],
+      "properties": {
+        "unit": {"enum": ["radians", "radians_per_second", "radians_per_second_squared", "radians_per_second_cubed"]},
+        "minimum": {"$ref": "#/$defs/jointValue"},
+        "maximum": {"$ref": "#/$defs/jointValue"}
+      }
+    },
+    "positionLimit": {"allOf": [{"$ref": "#/$defs/limitRange"}, {"properties": {"unit": {"const": "radians"}}}]},
+    "velocityLimit": {"allOf": [{"$ref": "#/$defs/limitRange"}, {"properties": {"unit": {"const": "radians_per_second"}}}]},
+    "accelerationLimit": {"allOf": [{"$ref": "#/$defs/limitRange"}, {"properties": {"unit": {"const": "radians_per_second_squared"}}}]},
+    "jerkLimit": {"allOf": [{"$ref": "#/$defs/limitRange"}, {"properties": {"unit": {"const": "radians_per_second_cubed"}}}]},
+    "jointLimit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "velocity", "acceleration", "jerk"],
+      "properties": {
+        "position": {"$ref": "#/$defs/positionLimit"},
+        "velocity": {"$ref": "#/$defs/velocityLimit"},
+        "acceleration": {"$ref": "#/$defs/accelerationLimit"},
+        "jerk": {"$ref": "#/$defs/jerkLimit"}
+      }
+    },
+    "waitStrategy": {
+      "description": "A preference handed to the pinned ControllerWaitPreference. The achieved strategy is an observation in the result, never a guarantee.",
+      "enum": ["automatic", "portable_condition_variable", "windows_high_resolution_waitable_timer"]
+    },
+    "affinity": {
+      "description": "An optional logical-processor index for the controller thread. The pinned Windows affinity mask is a native pointer width, so the closed ceiling is 64; the applied outcome stays an observation.",
+      "oneOf": [
+        {"type": "null"},
+        {"type": "integer", "minimum": 0, "maximum": 63}
+      ]
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenario_id", "run_duration_ns", "controller_period_ns", "logger_poll_period_ns", "startup_delay_ns", "maximum_controller_ticks", "wait_strategy", "controller_logical_processor", "interpolator", "commands"],
+      "properties": {
+        "scenario_id": {"$ref": "#/$defs/identifier"},
+        "run_duration_ns": {"type": "integer", "minimum": 1, "maximum": 1000000000000},
+        "controller_period_ns": {"type": "integer", "minimum": 1, "maximum": 1000000000},
+        "logger_poll_period_ns": {"type": "integer", "minimum": 1, "maximum": 1000000000},
+        "startup_delay_ns": {"$ref": "#/$defs/durationNs"},
+        "maximum_controller_ticks": {"type": "integer", "minimum": 1, "maximum": 10000000},
+        "wait_strategy": {"$ref": "#/$defs/waitStrategy"},
+        "controller_logical_processor": {"$ref": "#/$defs/affinity"},
+        "interpolator": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["configuration", "joint_limits"],
+          "properties": {
+            "configuration": {"$ref": "#/$defs/interpolatorConfiguration"},
+            "joint_limits": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"$ref": "#/$defs/jointLimit"}}
+          }
+        },
+        "commands": {"type": "array", "minItems": 1, "maxItems": 4096, "items": {"$ref": "#/$defs/scheduledCommand"}}
+      }
+    }
+  }
+}

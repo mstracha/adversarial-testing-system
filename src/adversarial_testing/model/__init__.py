@@ -1,0 +1,57 @@
+"""Non-authoritative model records and deterministic test provider."""
+
+from adversarial_testing.model.contracts import (
+    MODEL_CONTRACT_VERSION,
+    CachePolicy,
+    CritiqueVerdict,
+    FindingCritique,
+    InvocationStatus,
+    ModelInvocationRecord,
+    ModelRequest,
+    ScenarioProposal,
+    SecurityScope,
+)
+from adversarial_testing.model.fake_provider import FakeProvider
+from adversarial_testing.model.selection_program import (
+    HANDWRITTEN_PROGRAM_VERSION,
+    HANDWRITTEN_TASK_SIGNATURE,
+    SELECTION_ARM_HANDWRITTEN,
+    HandwrittenSelectionProgram,
+    SelectionErrorCode,
+    SelectionOutcome,
+    SelectionProvenance,
+    SelectionRequest,
+    SelectionStatus,
+    SelectionUsage,
+    admit_selection,
+    derived_admission_identity,
+    selection_prompt_digest,
+    selection_proposal_digest,
+)
+
+__all__ = [
+    "HANDWRITTEN_PROGRAM_VERSION",
+    "HANDWRITTEN_TASK_SIGNATURE",
+    "MODEL_CONTRACT_VERSION",
+    "SELECTION_ARM_HANDWRITTEN",
+    "CachePolicy",
+    "CritiqueVerdict",
+    "FakeProvider",
+    "FindingCritique",
+    "HandwrittenSelectionProgram",
+    "InvocationStatus",
+    "ModelInvocationRecord",
+    "ModelRequest",
+    "ScenarioProposal",
+    "SecurityScope",
+    "SelectionErrorCode",
+    "SelectionOutcome",
+    "SelectionProvenance",
+    "SelectionRequest",
+    "SelectionStatus",
+    "SelectionUsage",
+    "admit_selection",
+    "derived_admission_identity",
+    "selection_prompt_digest",
+    "selection_proposal_digest",
+]

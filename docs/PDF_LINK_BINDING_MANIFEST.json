@@ -1,0 +1,66 @@
+{
+  "format": "ats-public-pdf-link-bindings/1",
+  "policy": {
+    "allowed_scheme": "https",
+    "bind_only_after_immutable_release": true,
+    "current_candidate_pdfs_are_link_free": true,
+    "release_gate": "Every required placeholder must resolve to an immutable public HTTPS URL before publication. Rebuild all four reader-facing PDFs, then rerun PDF provenance, passive-content, privacy, and visual checks."
+  },
+  "documents": [
+    {
+      "id": "master-synthesis",
+      "source": "docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md",
+      "pdf": "output/pdf/evidence-first-teleoperation-case-study.pdf",
+      "public_url": null,
+      "placeholder": "PUBLIC_URL_MASTER_SYNTHESIS_PDF"
+    },
+    {
+      "id": "publication-index",
+      "source": "docs/PUBLICATION_INDEX.md",
+      "pdf": "output/pdf/publication-index.pdf",
+      "public_url": null,
+      "placeholder": "PUBLIC_URL_PUBLICATION_INDEX_PDF"
+    },
+    {
+      "id": "ats-tci-campaign",
+      "source": "docs/whitepapers/ATS_TCI_WHITEPAPER.md",
+      "pdf": "output/pdf/ats-tci-whitepaper.pdf",
+      "public_url": null,
+      "placeholder": "PUBLIC_URL_ATS_TCI_CAMPAIGN_PDF"
+    },
+    {
+      "id": "tci-performance",
+      "source": "docs/whitepapers/TCI_PERFORMANCE_AND_RELIABILITY_REPORT.md",
+      "pdf": "output/pdf/tci-performance-and-reliability.pdf",
+      "public_url": null,
+      "placeholder": "PUBLIC_URL_TCI_PERFORMANCE_PDF"
+    }
+  ],
+  "repositories": [
+    {
+      "id": "tci-v1.0.0",
+      "public_url": "https://github.com/mstracha/teleoperation-command-interpolator/releases/tag/v1.0.0",
+      "immutable": true
+    },
+    {
+      "id": "tci-v1.0.1",
+      "public_url": null,
+      "placeholder": "PUBLIC_URL_TCI_V1_0_1_RELEASE"
+    },
+    {
+      "id": "ats-v1.0.0",
+      "public_url": null,
+      "placeholder": "PUBLIC_URL_ATS_V1_0_0_RELEASE"
+    },
+    {
+      "id": "cached-ats-v1.0.0",
+      "public_url": null,
+      "placeholder": "PUBLIC_URL_CACHED_ATS_V1_0_0_RELEASE"
+    }
+  ],
+  "site": {
+    "proposed_url": "https://www.mark-strachan.com/research/ats-tci/",
+    "public_url": null,
+    "placeholder": "PUBLIC_URL_ATS_TCI_ENTRY_PAGE"
+  }
+}

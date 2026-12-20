@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicshaper.dev/adversarial-testing-system/tci/performance-result.schema.json",
+  "title": "TCI deterministic performance-envelope result v1",
+  "type": "object", "additionalProperties": false,
+  "required": ["version", "plan_digest", "identity", "calibrations", "envelopes", "advisory_options"],
+  "properties": {
+    "version": {"const": "1.0"}, "plan_digest": {"$ref": "#/$defs/digest"},
+    "identity": {"$ref": "#/$defs/identity"},
+    "calibrations": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/calibration"}},
+    "envelopes": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/envelope"}},
+    "advisory_options": {"type": "array", "maxItems": 128, "items": {"$ref": "#/$defs/advisory"}}
+  },
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "uint": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+    "text": {"type": "string", "minLength": 1, "maxLength": 512},
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_commit", "build_digest", "executable_digest", "machine_digest", "configuration_digest", "resource_policy_digest", "workload_digest", "probe_digest", "seed"],
+      "properties": {"source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}, "build_digest": {"$ref": "#/$defs/digest"}, "executable_digest": {"$ref": "#/$defs/digest"}, "machine_digest": {"$ref": "#/$defs/digest"}, "configuration_digest": {"$ref": "#/$defs/digest"}, "resource_policy_digest": {"$ref": "#/$defs/digest"}, "workload_digest": {"$ref": "#/$defs/digest"}, "probe_digest": {"$ref": "#/$defs/digest"}, "seed": {"$ref": "#/$defs/uint"}}
+    },
+    "calibration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["pair_digest", "classification", "reason", "sample_pairs", "delta_numerator", "delta_denominator"],
+      "properties": {"pair_digest": {"$ref": "#/$defs/digest"}, "classification": {"enum": ["negligible", "material", "inconclusive"]}, "reason": {"enum": ["", "missing_samples", "zero_probe_off_baseline", "order_effect_exceeded"]}, "sample_pairs": {"type": "integer", "minimum": 0, "maximum": 1000}, "delta_numerator": {"type": "integer", "minimum": -9223372036854775807, "maximum": 9223372036854775807}, "delta_denominator": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807}}
+    },
+    "requirement": {
+      "type": "object", "additionalProperties": false,
+      "required": ["requirement_id", "requirement_version", "requirement_digest", "metric_id", "operator", "threshold"],
+      "properties": {"requirement_id": {"$ref": "#/$defs/identifier"}, "requirement_version": {"$ref": "#/$defs/identifier"}, "requirement_digest": {"$ref": "#/$defs/digest"}, "metric_id": {"$ref": "#/$defs/identifier"}, "operator": {"enum": ["at_most", "at_least", "equal"]}, "threshold": {"$ref": "#/$defs/uint"}}
+    },
+    "envelope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["plan_digest", "identity_digest", "calibration_digest", "metric_id", "unit", "observed_minimum", "observed_maximum", "disposition", "requirement", "note"],
+      "properties": {"plan_digest": {"$ref": "#/$defs/digest"}, "identity_digest": {"$ref": "#/$defs/digest"}, "calibration_digest": {"$ref": "#/$defs/digest"}, "metric_id": {"$ref": "#/$defs/identifier"}, "unit": {"enum": ["nanoseconds", "microseconds", "messages_per_second", "basis_points", "count"]}, "observed_minimum": {"oneOf": [{"$ref": "#/$defs/uint"}, {"type": "null"}]}, "observed_maximum": {"oneOf": [{"$ref": "#/$defs/uint"}, {"type": "null"}]}, "disposition": {"enum": ["contract_pass", "contract_failure", "observed_envelope", "transition", "saturation", "degradation", "recovery", "inconclusive"]}, "requirement": {"oneOf": [{"$ref": "#/$defs/requirement"}, {"type": "null"}]}, "note": {"$ref": "#/$defs/text"}}
+    },
+    "advisory": {
+      "type": "object", "additionalProperties": false,
+      "required": ["option_id", "measurement_digest", "policy_choice", "predicted_effect", "tradeoffs", "required_validation"],
+      "properties": {"option_id": {"$ref": "#/$defs/identifier"}, "measurement_digest": {"$ref": "#/$defs/digest"}, "policy_choice": {"$ref": "#/$defs/text"}, "predicted_effect": {"$ref": "#/$defs/text"}, "tradeoffs": {"$ref": "#/$defs/text"}, "required_validation": {"$ref": "#/$defs/text"}}
+    }
+  }
+}

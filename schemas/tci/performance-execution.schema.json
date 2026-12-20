@@ -1,0 +1,250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicshaper.dev/adversarial-testing-system/tci/performance-execution.schema.json",
+  "title": "TCI deterministic performance execution evidence v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version", "plan_digest", "identity", "schedule_digest", "matrix", "observations",
+    "calibrations", "warmup_step_count", "measured_step_count",
+    "observed_step_count", "excluded_warmup_count", "record_digest"
+  ],
+  "properties": {
+    "version": {"const": "1.0"},
+    "plan_digest": {"$ref": "#/$defs/digest"},
+    "identity": {"$ref": "#/$defs/identity"},
+    "schedule_digest": {"$ref": "#/$defs/digest"},
+    "matrix": {"$ref": "#/$defs/matrix"},
+    "observations": {
+      "type": "array", "minItems": 1, "maxItems": 8192,
+      "items": {"$ref": "#/$defs/observation"}
+    },
+    "calibrations": {
+      "type": "array", "maxItems": 4096,
+      "items": {"$ref": "#/$defs/calibrationRecord"}
+    },
+    "warmup_step_count": {"$ref": "#/$defs/stepCount"},
+    "measured_step_count": {"$ref": "#/$defs/stepCount"},
+    "observed_step_count": {"$ref": "#/$defs/stepCount"},
+    "excluded_warmup_count": {"$ref": "#/$defs/stepCount"},
+    "record_digest": {"$ref": "#/$defs/digest"}
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+    },
+    "diagnostic": {
+      "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,63}$"
+    },
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "uint": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+    "positive": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807},
+    "stepCount": {"type": "integer", "minimum": 0, "maximum": 8192},
+    "nullableDigest": {
+      "oneOf": [{"$ref": "#/$defs/digest"}, {"type": "null"}]
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "source_commit", "build_digest", "executable_digest", "machine_digest",
+        "configuration_digest", "resource_policy_digest", "workload_digest",
+        "probe_digest", "seed"
+      ],
+      "properties": {
+        "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "build_digest": {"$ref": "#/$defs/digest"},
+        "executable_digest": {"$ref": "#/$defs/digest"},
+        "machine_digest": {"$ref": "#/$defs/digest"},
+        "configuration_digest": {"$ref": "#/$defs/digest"},
+        "resource_policy_digest": {"$ref": "#/$defs/digest"},
+        "workload_digest": {"$ref": "#/$defs/digest"},
+        "probe_digest": {"$ref": "#/$defs/digest"},
+        "seed": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "sequence", "case_digest", "kind", "warmup_index", "repetition",
+        "probe_mode", "request_digest", "step_digest"
+      ],
+      "properties": {
+        "sequence": {"type": "integer", "minimum": 1, "maximum": 8192},
+        "case_digest": {"$ref": "#/$defs/digest"},
+        "kind": {"enum": ["warmup", "measured"]},
+        "warmup_index": {"type": "integer", "minimum": 0, "maximum": 1000},
+        "repetition": {"type": "integer", "minimum": 0, "maximum": 1000},
+        "probe_mode": {"enum": ["probe_off", "probe_on"]},
+        "request_digest": {"$ref": "#/$defs/digest"},
+        "step_digest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "axisCase": {
+      "type": "object", "additionalProperties": false,
+      "required": ["values", "case_digest"],
+      "properties": {
+        "values": {
+          "type": "array", "minItems": 1, "maxItems": 128,
+          "items": {"$ref": "#/$defs/axisValue"}
+        },
+        "case_digest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "axisValue": {
+      "type": "object", "additionalProperties": false,
+      "required": ["axis_id", "value"],
+      "properties": {
+        "axis_id": {"$ref": "#/$defs/identifier"},
+        "value": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "binding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case", "request_digests", "scenario_digest", "binding_digest"],
+      "properties": {
+        "case": {"$ref": "#/$defs/axisCase"},
+        "request_digests": {
+          "type": "array", "minItems": 1, "maxItems": 1000, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/digest"}
+        },
+        "scenario_digest": {"$ref": "#/$defs/digest"},
+        "binding_digest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "matrix": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "bindings", "matrix_digest"],
+      "properties": {
+        "version": {"const": "1.0"},
+        "bindings": {
+          "type": "array", "minItems": 1, "maxItems": 8192,
+          "items": {"$ref": "#/$defs/binding"}
+        },
+        "matrix_digest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "metricSample": {
+      "type": "object", "additionalProperties": false,
+      "required": ["metric_id", "value"],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/identifier"},
+        "value": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "observation": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "step", "disposition", "process_disposition", "harness_outcome", "exit_code",
+        "evidence_completeness", "request_digest", "result_digest", "diagnostics",
+        "metrics", "observation_digest"
+      ],
+      "properties": {
+        "step": {"$ref": "#/$defs/step"},
+        "disposition": {"enum": ["observed", "failed", "mismatched", "malformed"]},
+        "process_disposition": {
+          "oneOf": [
+            {"enum": ["exited", "request_rejected", "launch_failed", "timed_out", "cancelled", "output_limit_exceeded", "adapter_failure"]},
+            {"type": "null"}
+          ]
+        },
+        "harness_outcome": {
+          "oneOf": [
+            {"enum": ["completed", "faulted", "invalid_run_duration", "invalid_controller_period", "invalid_logger_period", "invalid_startup_delay", "delivery_offsets_out_of_order", "controller_tick_limit_exceeded"]},
+            {"type": "null"}
+          ]
+        },
+        "exit_code": {
+          "oneOf": [
+            {"type": "integer", "minimum": -2147483648, "maximum": 2147483647},
+            {"type": "null"}
+          ]
+        },
+        "evidence_completeness": {
+          "oneOf": [{"enum": ["complete", "incomplete", "unavailable"]}, {"type": "null"}]
+        },
+        "request_digest": {"$ref": "#/$defs/digest"},
+        "result_digest": {"$ref": "#/$defs/nullableDigest"},
+        "diagnostics": {
+          "type": "array", "maxItems": 32, "uniqueItems": true,
+          "items": {"$ref": "#/$defs/diagnostic"}
+        },
+        "metrics": {
+          "type": "array", "maxItems": 128,
+          "items": {"$ref": "#/$defs/metricSample"}
+        },
+        "observation_digest": {"$ref": "#/$defs/digest"}
+      }
+    },
+    "metric": {
+      "type": "object", "additionalProperties": false,
+      "required": ["metric_id", "unit", "direction"],
+      "properties": {
+        "metric_id": {"$ref": "#/$defs/identifier"},
+        "unit": {"enum": ["nanoseconds", "microseconds", "messages_per_second", "basis_points", "count"]},
+        "direction": {"enum": ["lower_is_better", "higher_is_better"]}
+      }
+    },
+    "repetitions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repetitions", "interleaving"],
+      "properties": {
+        "repetitions": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "interleaving": {"enum": ["alternating_probe_off_first", "alternating_probe_on_first"]}
+      }
+    },
+    "sample": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repetition", "probe_enabled", "value"],
+      "properties": {
+        "repetition": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "probe_enabled": {"type": "boolean"},
+        "value": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "pair": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "plan_digest", "identity", "metric", "repetitions", "samples",
+        "tolerance_numerator", "tolerance_denominator", "max_order_effect"
+      ],
+      "properties": {
+        "plan_digest": {"$ref": "#/$defs/digest"},
+        "identity": {"$ref": "#/$defs/identity"},
+        "metric": {"$ref": "#/$defs/metric"},
+        "repetitions": {"$ref": "#/$defs/repetitions"},
+        "samples": {
+          "type": "array", "maxItems": 2000,
+          "items": {"$ref": "#/$defs/sample"}
+        },
+        "tolerance_numerator": {"$ref": "#/$defs/uint"},
+        "tolerance_denominator": {"$ref": "#/$defs/positive"},
+        "max_order_effect": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "calibration": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "pair_digest", "classification", "reason", "sample_pairs",
+        "delta_numerator", "delta_denominator"
+      ],
+      "properties": {
+        "pair_digest": {"$ref": "#/$defs/digest"},
+        "classification": {"enum": ["negligible", "material", "inconclusive"]},
+        "reason": {"enum": ["", "missing_samples", "zero_probe_off_baseline", "order_effect_exceeded"]},
+        "sample_pairs": {"type": "integer", "minimum": 0, "maximum": 1000},
+        "delta_numerator": {"type": "integer", "minimum": -9223372036854775807, "maximum": 9223372036854775807},
+        "delta_denominator": {"$ref": "#/$defs/positive"}
+      }
+    },
+    "calibrationRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["case_digest", "metric", "pair", "calibration"],
+      "properties": {
+        "case_digest": {"$ref": "#/$defs/digest"},
+        "metric": {"$ref": "#/$defs/metric"},
+        "pair": {"$ref": "#/$defs/pair"},
+        "calibration": {"$ref": "#/$defs/calibration"}
+      }
+    }
+  }
+}

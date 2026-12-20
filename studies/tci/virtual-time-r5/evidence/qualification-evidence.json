@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "task": {
+    "id": "TASK-019",
+    "revision": 5,
+    "queue_sequence": 59
+  },
+  "source_commit": "979453f7237a49d6c9e19f95501a76657d676b42",
+  "task_020_integration_commit": "2ee7c7de1b6f3d10e0d2f028a82b868ba6bd7176",
+  "tci": {
+    "commit": "f1b804f43ee8ba5d0a1b9cee15ec3fa6e6b444d1",
+    "checkout_clean": true,
+    "upstream_tests_passed": 10
+  },
+  "bridge": {
+    "build_type": "Release",
+    "compiler": "MSVC 19.50.35720.0",
+    "generator": "NMake Makefiles",
+    "embedded_debug_information": true,
+    "control_flow_guard": true,
+    "executable_sha256": "30f43620164df633e98d3815b15968d9e237179b79adba81c1a90654b570b35f",
+    "cmake_cache_sha256": "8680a167fea342019d93f85e49cc6134a0fa82cc29bbeb05ba6e3048c4b1833a"
+  },
+  "verification": {
+    "collection_generation": 3,
+    "collection_sha256": "8bf649ff106ab871058c6b91adfee1331f2476f785b1e31b552c9f121f8304df",
+    "verification_generation": 2,
+    "verification_sha256": "ecd23631ef62222821473e68d5224b6711f05c17831b57455b3c75c3d270e98a",
+    "focused_tci_passed": 495,
+    "full_suite_passed": 1644,
+    "expected_windows_symlink_skips": 14,
+    "ruff_passed": true,
+    "changed_source_strict_mypy_passed": true,
+    "lockfile_unchanged": true,
+    "diff_check_passed": true
+  },
+  "campaign": {
+    "runner_sha256": "51fd02df1485d31eddf47c0e8cf75cfccf753a767a5e8d7692e0a4f53794f9a0",
+    "launcher_sha256": "1622a0c39225aa0143b4200cf929ab8d0211eb543eef55b8dd8399c52530d83b",
+    "plan_sha256": "d193823bc0c2c9157afeb92d27d205015338cf3981ea646ec0cf9e104f79af43",
+    "results_sha256": "926959d41b66064c963a066dd18a44263c0d9b89d41f27626e9d13ec34dc5920",
+    "receipt_count": 33,
+    "retained_child_count": 33,
+    "receipt_manifest_sha256": "19b6295b7112ed68590f89bc4ca15436e3cca5cad9b1a2ac40038333439bd565",
+    "receipt_set_sha256": "19b6295b7112ed68590f89bc4ca15436e3cca5cad9b1a2ac40038333439bd565",
+    "independent_recomputation_passed": true,
+    "clean_production_launches": 33,
+    "deterministic_scenarios": 11,
+    "exact_expectation_passes": 11,
+    "harness_errors": 0,
+    "retries": 0,
+    "stderr_nonempty": 0,
+    "residual_processes": 0,
+    "residual_profiles": 0,
+    "nonempty_sandboxes": 0,
+    "status": "passed"
+  },
+  "independent_review": {
+    "decision": "accept_and_integrate",
+    "blocking_findings": 0,
+    "nonblocking_findings": [
+      "The campaign plan retains the initial collection hash; this qualification record binds final collection generation 3, while the plan separately binds all material runtime inputs.",
+      "Strict mypy passed for TASK-019 changed source; two unrelated pre-existing errors remain outside the task boundary."
+    ],
+    "residual_risks": [
+      "Fourteen Windows symlink tests remain skipped because the host lacks symlink-creation privilege.",
+      "Evidence custody is local and unsigned.",
+      "No real-time, thread, ROS2, robot, hardware, network, publication, cloud, certification, or accepted-finding claim is made."
+    ]
+  },
+  "claim_boundary": "Local software-only virtual-time production-isolation qualification; no real-time, thread, ROS2, robot, hardware, network, publication, or cloud claim."
+}

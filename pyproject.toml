@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adversarial-testing-system"
+version = "1.0.0"
+description = "Deterministic, evidence-first adversarial software testing"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { file = "LICENSE" }
+classifiers = [
+  "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+]
+dependencies = [
+  "dspy[optuna]>=3.5,<3.6",
+  "jsonschema[format]>=4.23,<5",
+  "langgraph>=1.2,<1.3",
+]
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.112,<7",
+  "mypy>=1.13,<2",
+  "pytest>=8.3,<9",
+  "ruff>=0.8,<1",
+]
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adversarial_testing"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["adversarial_testing"]
+
+[[tool.mypy.overrides]]
+module = ["dspy", "dspy.*", "litellm.*", "optuna.*", "datasets.*"]
+ignore_missing_imports = true

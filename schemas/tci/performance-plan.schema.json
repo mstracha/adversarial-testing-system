@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://musicshaper.dev/adversarial-testing-system/tci/performance-plan.schema.json",
+  "title": "TCI deterministic performance-envelope plan v1",
+  "$ref": "#/$defs/plan",
+  "$defs": {
+    "identifier": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "uint": {"type": "integer", "minimum": 0, "maximum": 9223372036854775807},
+    "text": {"type": "string", "minLength": 1, "maxLength": 512, "pattern": "^(?!\\s)(?:[^\\u0000-\\u001f])*(?<!\\s)$"},
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_commit", "build_digest", "executable_digest", "machine_digest", "configuration_digest", "resource_policy_digest", "workload_digest", "probe_digest", "seed"],
+      "properties": {
+        "source_commit": {"$ref": "#/$defs/commit"}, "build_digest": {"$ref": "#/$defs/digest"},
+        "executable_digest": {"$ref": "#/$defs/digest"}, "machine_digest": {"$ref": "#/$defs/digest"},
+        "configuration_digest": {"$ref": "#/$defs/digest"}, "resource_policy_digest": {"$ref": "#/$defs/digest"},
+        "workload_digest": {"$ref": "#/$defs/digest"}, "probe_digest": {"$ref": "#/$defs/digest"},
+        "seed": {"$ref": "#/$defs/uint"}
+      }
+    },
+    "warmup": {
+      "type": "object", "additionalProperties": false, "required": ["iterations", "excluded_from_measurement"],
+      "properties": {"iterations": {"type": "integer", "minimum": 0, "maximum": 1000}, "excluded_from_measurement": {"const": true}}
+    },
+    "repetitions": {
+      "type": "object", "additionalProperties": false, "required": ["repetitions", "interleaving"],
+      "properties": {"repetitions": {"type": "integer", "minimum": 1, "maximum": 1000}, "interleaving": {"enum": ["alternating_probe_off_first", "alternating_probe_on_first"]}}
+    },
+    "budgets": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_cases", "max_messages_per_case", "max_elapsed_ms", "max_output_bytes", "max_workers"],
+      "properties": {
+        "max_cases": {"type": "integer", "minimum": 1, "maximum": 100000},
+        "max_messages_per_case": {"type": "integer", "minimum": 1, "maximum": 10000000},
+        "max_elapsed_ms": {"type": "integer", "minimum": 1, "maximum": 86400000},
+        "max_output_bytes": {"type": "integer", "minimum": 1, "maximum": 1073741824},
+        "max_workers": {"type": "integer", "minimum": 1, "maximum": 1024}
+      }
+    },
+    "axis": {
+      "type": "object", "additionalProperties": false, "required": ["axis_id", "kind", "unit", "minimum", "maximum", "step"],
+      "properties": {
+        "axis_id": {"$ref": "#/$defs/identifier"},
+        "kind": {"enum": ["rate", "burst", "jitter", "sender_time_skew", "duplicate_percent", "reorder_percent", "sustained_duration", "host_contention", "recovery"]},
+        "unit": {"enum": ["messages_per_second", "messages", "nanoseconds", "basis_points", "milliseconds", "workers"]},
+        "minimum": {"$ref": "#/$defs/uint"}, "maximum": {"$ref": "#/$defs/uint"},
+        "step": {"type": "integer", "minimum": 1, "maximum": 9223372036854775807}
+      }
+    },
+    "metric": {
+      "type": "object", "additionalProperties": false, "required": ["metric_id", "unit", "direction"],
+      "properties": {"metric_id": {"$ref": "#/$defs/identifier"}, "unit": {"enum": ["nanoseconds", "microseconds", "messages_per_second", "basis_points", "count"]}, "direction": {"enum": ["lower_is_better", "higher_is_better"]}}
+    },
+    "sourceReference": {
+      "type": "object", "additionalProperties": false, "required": ["source_commit", "location", "line_start", "line_end"],
+      "properties": {"source_commit": {"$ref": "#/$defs/commit"}, "location": {"type": "string", "minLength": 1, "maxLength": 512, "pattern": "^[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"}, "line_start": {"type": "integer", "minimum": 1, "maximum": 10000000}, "line_end": {"type": "integer", "minimum": 1, "maximum": 10000000}}
+    },
+    "hypothesis": {
+      "type": "object", "additionalProperties": false,
+      "required": ["hypothesis_id", "references", "suspected_mechanism", "bounded_stimulus", "expected_observable", "counter_observation", "reduction_strategy"],
+      "properties": {"hypothesis_id": {"$ref": "#/$defs/identifier"}, "references": {"type": "array", "minItems": 1, "maxItems": 128, "uniqueItems": true, "items": {"$ref": "#/$defs/sourceReference"}}, "suspected_mechanism": {"$ref": "#/$defs/text"}, "bounded_stimulus": {"$ref": "#/$defs/text"}, "expected_observable": {"$ref": "#/$defs/text"}, "counter_observation": {"$ref": "#/$defs/text"}, "reduction_strategy": {"$ref": "#/$defs/text"}}
+    },
+    "plan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "plan_id", "identity", "warmup", "repetitions", "budgets", "axes", "metrics", "hypotheses"],
+      "properties": {"version": {"const": "1.0"}, "plan_id": {"$ref": "#/$defs/identifier"}, "identity": {"$ref": "#/$defs/identity"}, "warmup": {"$ref": "#/$defs/warmup"}, "repetitions": {"$ref": "#/$defs/repetitions"}, "budgets": {"$ref": "#/$defs/budgets"}, "axes": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"$ref": "#/$defs/axis"}}, "metrics": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"$ref": "#/$defs/metric"}}, "hypotheses": {"type": "array", "minItems": 1, "maxItems": 128, "items": {"$ref": "#/$defs/hypothesis"}}}
+    }
+  }
+}

@@ -1,0 +1,32 @@
+* text=auto eol=lf
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+
+# Retained evidence hashes bind original bytes. Do not apply checkout or
+# archive newline conversion to these records.
+studies/tci/performance/evidence/** -text
+studies/tci/virtual-time-r5/evidence/** -text
+
+# Internal release-control and operational history are not part of the public
+# source export. The reviewed product, studies, examples, and operator package
+# remain included.
+docs/agent-work export-ignore
+docs/INTERNAL_RELEASE_REVIEW_CHECKLIST.md export-ignore
+docs/RELEASE_CONTROL_MANIFEST.md export-ignore
+SECURITY_CONTEXT.md export-ignore
+docs/operations/SECURITY_SENSITIVE_OPERATION_LOG.md export-ignore
+config/executors.json export-ignore
+docs/architecture/portfolio-context.md export-ignore
+
+# Superseded design material is retained internally for provenance but is not
+# part of the reader-facing public source export.
+docs/ATS_ARCHITECTURE_V1.md export-ignore
+docs/ImplementationCheckpoint.md export-ignore
+docs/design/IntelligentAdversarialTestingDesign.md export-ignore
+docs/design/exports/IntelligentAdversarialTestingDesign.html export-ignore
+docs/design/exports/IntelligentAdversarialTestingDesign.pdf export-ignore

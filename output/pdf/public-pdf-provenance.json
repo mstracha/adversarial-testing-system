@@ -1,0 +1,14 @@
+{
+  "files": {
+    "docs/PUBLICATION_INDEX.md": "bbf53de5270e33e5355e95a4550f51ad8861e478f821d44c794ef56c56c416d6",
+    "docs/design/exports/AdversarialTestingSystemDesign.pdf": "b11adcbd30078715eceb2c5550e54fedf5c45e47ea6b75201b16d275abcbc464",
+    "docs/whitepapers/ATS_TCI_WHITEPAPER.md": "8f8d444f65f6a90f049b4de8661722c3e5fe36463c15ca448c9faf802898a1e8",
+    "docs/whitepapers/EVIDENCE_FIRST_TELEOPERATION_CASE_STUDY.md": "16817c7b3f7249aeb6484fff9283de2882f8ada3da913d1ecb95e4291fc59923",
+    "docs/whitepapers/TCI_PERFORMANCE_AND_RELIABILITY_REPORT.md": "034be4150cbd8ad73272976e3c38f1a0c7362d9ae46df3d88d52ffb13a3ae127",
+    "output/pdf/ats-tci-whitepaper.pdf": "75aa75a22647b5f44ec18d6dfc75d10598664351d565764dff9015cc42b6c10a",
+    "output/pdf/evidence-first-teleoperation-case-study.pdf": "4a66024126853f09e2f7ceae76c3084320219adc37b93902077a622f78d6a620",
+    "output/pdf/publication-index.pdf": "680784b98133d955dabfb330c1589177100654bef05bb3849d5f120c1b9d5d8a",
+    "output/pdf/tci-performance-and-reliability.pdf": "ead3389e1baaee5d25bbad35d366db1e3e9e3446f8544cb7f09f3f46fea96037"
+  },
+  "format": "ats-public-pdf-provenance/1"
+}
