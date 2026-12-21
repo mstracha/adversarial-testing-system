@@ -199,6 +199,24 @@ def test_bound_v2_link_manifest_requires_v2_provenance(tmp_path: Path) -> None:
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, destination)
+    provenance_path = tmp_path / export.PDF_PROVENANCE
+    provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+    assert provenance["format"] == "ats-public-pdf-provenance/2"
+    provenance_path.write_text(
+        json.dumps(
+            {
+                "files": {
+                    name: record["sha256"] for name, record in provenance["files"].items()
+                },
+                "format": "ats-public-pdf-provenance/1",
+            },
+            indent=2,
+            sort_keys=True,
+        )
+        + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
     manifest = json.loads((ROOT / "docs/PDF_LINK_BINDING_MANIFEST.json").read_text())
     for item in manifest["documents"]:
         item["public_url"] = (

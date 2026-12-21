@@ -2591,9 +2591,9 @@
       "sha256": "719cf8f74ed61dbfafee470d3e3af19a9660a4f6e2949bd3738db54d12b923e6"
     },
     {
-      "bytes": 9635,
+      "bytes": 10233,
       "path": "tests/regression/test_public_export_privacy.py",
-      "sha256": "faff337711fa1b54f3f4e018530a0869cf04c659c26583b5ddafa7aaa5d52d5e"
+      "sha256": "be01e10472200fe96c23fc5db5ba9d4a7cd3b4c29c4b5f1d2cbbf150f263a7c8"
     },
     {
       "bytes": 19148,
@@ -2773,6 +2773,6 @@
   ],
   "markdown_links_checked": 146,
   "schema": "ats-public-export-v1",
-  "source_commit": "b29d93ed145bd1ef2eefa01c8a9af8f78d7a693e",
-  "source_tree": "0f31a9f83fd2b3ca1b63b8005261558825863ffe"
+  "source_commit": "93eb0a2e7f083b5b48ee394496c95f0f264033ab",
+  "source_tree": "22fced8b99de2e1663fa325fe3634388450eb16a"
 }
