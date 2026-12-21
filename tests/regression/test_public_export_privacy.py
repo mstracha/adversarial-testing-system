@@ -191,7 +191,11 @@ def test_bound_v2_link_manifest_requires_v2_provenance(tmp_path: Path) -> None:
         *export.PUBLIC_PDF_SOURCES,
         *export.PUBLIC_PDF_SOURCES.values(),
     }
-    for name in (export.PDF_PROVENANCE, *sorted(reviewed)):
+    for name in (
+        export.PDF_PROVENANCE,
+        "tools/build_tci_whitepaper_pdf.py",
+        *sorted(reviewed),
+    ):
         destination = tmp_path / name
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, destination)

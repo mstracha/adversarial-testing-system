@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 from collections import Counter
-from pathlib import Path, PurePosixPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import NotRequired, TypedDict, cast
 from urllib.parse import unquote, urlsplit
 
@@ -170,10 +170,12 @@ def _bound_entries(manifest: Manifest) -> list[LinkEntry]:
 
 def _repo_path(root: Path, declared: str, *, suffix: str) -> Path:
     pure = PurePosixPath(declared)
+    windows = PureWindowsPath(declared)
     if (
         not declared
         or "\\" in declared
         or pure.is_absolute()
+        or bool(windows.drive)
         or Path(declared).is_absolute()
         or "." in pure.parts
         or ".." in pure.parts
