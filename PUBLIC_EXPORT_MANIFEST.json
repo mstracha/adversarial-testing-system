@@ -2616,9 +2616,9 @@
       "sha256": "17235f59351e8bc7b7e087d01eeb1ef9970fa9e6b391af1f8237ea18f15c5da6"
     },
     {
-      "bytes": 44477,
+      "bytes": 44518,
       "path": "tests/schema/test_validation.py",
-      "sha256": "f97501f6aabf60c983473da154e096c2680e759ee6675cdd01639b46ab251096"
+      "sha256": "01b3306cd5ddb11ce352b7a60be3193317aea7cddabd364650d920c6272604e9"
     },
     {
       "bytes": 32,
@@ -2778,6 +2778,6 @@
   ],
   "markdown_links_checked": 146,
   "schema": "ats-public-export-v1",
-  "source_commit": "0f6d9e0f7b4d4f88886d4e66c156299da0b98aa6",
-  "source_tree": "a9fc448ec25819784309a8b66b2d51b156fea0db"
+  "source_commit": "12a3ca951d96ffcf4988cefd65a95f728e6bdfef",
+  "source_tree": "d4167444382d58e0c5ee0670233b04ab47549166"
 }
