@@ -13,7 +13,7 @@
     "docs/design/exports/IntelligentAdversarialTestingDesign.html",
     "docs/design/exports/IntelligentAdversarialTestingDesign.pdf"
   ],
-  "file_count": 551,
+  "file_count": 552,
   "files": [
     {
       "bytes": 1240,
@@ -688,7 +688,7 @@
     {
       "bytes": 102,
       "path": "src/adversarial_testing/__init__.py",
-      "sha256": "bdcafb0254f160622d84af11eb17d19a2fef9c7f23ade568b42c0a8582818c50"
+      "sha256": "caa7807efb89678fb8ff172ffd125d257e5ce3bb6fcc13b97c29458a5c0d94c4"
     },
     {
       "bytes": 207,
@@ -2711,6 +2711,11 @@
       "sha256": "0b4c7e05e17fc33153a83a040d85be287532f7e8a052b35fe270ea189272ff89"
     },
     {
+      "bytes": 259,
+      "path": "tests/test_package_version.py",
+      "sha256": "b5179d37c03a6e7273e9b07ab03f9f500d739081c365053f536058b9fd906690"
+    },
+    {
       "bytes": 12197,
       "path": "tests/test_pdf_release.py",
       "sha256": "efe3dab5909ac75c00f26485b7fa3e3f3b9773fc5575a60a6b7ee3745cda00ed"
@@ -2773,6 +2778,6 @@
   ],
   "markdown_links_checked": 146,
   "schema": "ats-public-export-v1",
-  "source_commit": "93eb0a2e7f083b5b48ee394496c95f0f264033ab",
-  "source_tree": "22fced8b99de2e1663fa325fe3634388450eb16a"
+  "source_commit": "0f6d9e0f7b4d4f88886d4e66c156299da0b98aa6",
+  "source_tree": "a9fc448ec25819784309a8b66b2d51b156fea0db"
 }
